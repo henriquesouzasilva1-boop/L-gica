@@ -8,11 +8,15 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Package, Loader2 } from "lucide-react";
+import { Eye, EyeOff, Loader2, Star } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 const loginSchema = z.object({
-  phone: z.string().min(1, "Número obrigatório"),
+  phone: z
+    .string()
+    .min(1, "Número obrigatório")
+    .max(5, "Máximo de 5 dígitos")
+    .regex(/^\d+$/, "Apenas números"),
   password: z.string().min(1, "Senha obrigatória"),
 });
 
@@ -22,6 +26,7 @@ export default function Login() {
   const { login } = useAuth();
   const [, setLocation] = useLocation();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const { toast } = useToast();
 
   const form = useForm<LoginForm>({
@@ -43,7 +48,6 @@ export default function Login() {
         description: "Verifique suas credenciais e tente novamente.",
         variant: "destructive",
       });
-    } finally {
       setIsSubmitting(false);
     }
   };
@@ -53,8 +57,9 @@ export default function Login() {
       <Card className="w-full max-w-md shadow-lg border-t-4 border-t-primary">
         <CardHeader className="space-y-2 text-center pb-6">
           <div className="flex justify-center mb-2">
-            <div className="bg-primary/10 p-3 rounded-full">
-              <Package className="h-8 w-8 text-primary" />
+            <div className="bg-primary/10 p-3 rounded-full flex items-center gap-1">
+              <Star className="h-5 w-5 text-primary fill-primary" />
+              <span className="text-xl font-black tracking-tight text-primary">LogStar</span>
             </div>
           </div>
           <CardTitle className="text-2xl font-bold tracking-tight">Gestão de Remessas</CardTitle>
@@ -68,9 +73,20 @@ export default function Login() {
                 name="phone"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Número de Telefone</FormLabel>
+                    <FormLabel>Código de Acesso</FormLabel>
                     <FormControl>
-                      <Input placeholder="(11) 99999-9999" type="tel" {...field} />
+                      <Input
+                        placeholder="12345"
+                        type="tel"
+                        maxLength={5}
+                        inputMode="numeric"
+                        autoComplete="username"
+                        {...field}
+                        onChange={(e) => {
+                          const val = e.target.value.replace(/\D/g, "").slice(0, 5);
+                          field.onChange(val);
+                        }}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -83,7 +99,27 @@ export default function Login() {
                   <FormItem>
                     <FormLabel>Senha</FormLabel>
                     <FormControl>
-                      <Input type="password" autoComplete="current-password" {...field} />
+                      <div className="relative">
+                        <Input
+                          type={showPassword ? "text" : "password"}
+                          autoComplete="current-password"
+                          className="pr-10"
+                          {...field}
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setShowPassword((v) => !v)}
+                          className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                          tabIndex={-1}
+                          aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
+                        >
+                          {showPassword ? (
+                            <EyeOff className="h-4 w-4" />
+                          ) : (
+                            <Eye className="h-4 w-4" />
+                          )}
+                        </button>
+                      </div>
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -91,9 +127,13 @@ export default function Login() {
               />
               <Button type="submit" className="w-full mt-6" disabled={isSubmitting}>
                 {isSubmitting ? (
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                ) : null}
-                Entrar no Sistema
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    Entrando...
+                  </>
+                ) : (
+                  "Entrar no Sistema"
+                )}
               </Button>
             </form>
           </Form>
