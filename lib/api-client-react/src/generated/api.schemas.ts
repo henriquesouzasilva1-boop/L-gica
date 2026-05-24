@@ -199,3 +199,21 @@ export interface StatusCount {
   count: number;
 }
 
+export interface MovementTypeCount {
+  type: string;
+  count: number;
+}
+
+export interface MovementLocationCount {
+  location: string;
+  type: string;
+  count: number;
+}
+
+export interface TimelineItem {
+  date: string;
+  entradas: number;
+  transferencias: number;
+  recebimentos: number;
+}
+

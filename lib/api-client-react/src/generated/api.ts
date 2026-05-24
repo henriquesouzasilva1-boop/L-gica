@@ -24,6 +24,8 @@ import type {
   DashboardSummary,
   HealthStatus,
   LoginInput,
+  MovementLocationCount,
+  MovementTypeCount,
   Movimento,
   MovimentoInput,
   RecentActivity,
@@ -32,6 +34,7 @@ import type {
   RemessaInput,
   RemessaUpdate,
   StatusCount,
+  TimelineItem,
   User,
   UserInput,
   UserUpdate
@@ -797,7 +800,7 @@ export const getCreateRemessaUrl = () => {
 }
 
 /**
- * @summary Create a new remessa (shipment entry)
+ * @summary Create a new remessa
  */
 export const createRemessa = async (remessaInput: RemessaInput, options?: RequestInit): Promise<Remessa> => {
 
@@ -846,7 +849,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type CreateRemessaMutationError = ErrorType<unknown>
 
     /**
- * @summary Create a new remessa (shipment entry)
+ * @summary Create a new remessa
  */
 export const useCreateRemessa = <TError = ErrorType<unknown>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createRemessa>>, TError,{data: BodyType<RemessaInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
@@ -945,7 +948,7 @@ export const getUpdateRemessaUrl = (id: number,) => {
 }
 
 /**
- * @summary Update remessa status or description
+ * @summary Update remessa
  */
 export const updateRemessa = async (id: number,
     remessaUpdate: RemessaUpdate, options?: RequestInit): Promise<Remessa> => {
@@ -995,7 +998,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type UpdateRemessaMutationError = ErrorType<unknown>
 
     /**
- * @summary Update remessa status or description
+ * @summary Update remessa
  */
 export const useUpdateRemessa = <TError = ErrorType<unknown>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateRemessa>>, TError,{id: number;data: BodyType<RemessaUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
@@ -1376,6 +1379,237 @@ export function useGetStatusBreakdown<TData = Awaited<ReturnType<typeof getStatu
  ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
 
   const queryOptions = getGetStatusBreakdownQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getGetMovementsByTypeUrl = () => {
+
+
+
+
+  return `/api/reports/movements-by-type`
+}
+
+/**
+ * @summary Count of movements grouped by type (admin only)
+ */
+export const getMovementsByType = async ( options?: RequestInit): Promise<MovementTypeCount[]> => {
+
+  return customFetch<MovementTypeCount[]>(getGetMovementsByTypeUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetMovementsByTypeQueryKey = () => {
+    return [
+    `/api/reports/movements-by-type`
+    ] as const;
+    }
+
+
+export const getGetMovementsByTypeQueryOptions = <TData = Awaited<ReturnType<typeof getMovementsByType>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getMovementsByType>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetMovementsByTypeQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getMovementsByType>>> = ({ signal }) => getMovementsByType({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getMovementsByType>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetMovementsByTypeQueryResult = NonNullable<Awaited<ReturnType<typeof getMovementsByType>>>
+export type GetMovementsByTypeQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Count of movements grouped by type (admin only)
+ */
+
+export function useGetMovementsByType<TData = Awaited<ReturnType<typeof getMovementsByType>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getMovementsByType>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetMovementsByTypeQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getGetMovementsByLocationUrl = () => {
+
+
+
+
+  return `/api/reports/movements-by-location`
+}
+
+/**
+ * @summary Count of movements grouped by location and type (admin only)
+ */
+export const getMovementsByLocation = async ( options?: RequestInit): Promise<MovementLocationCount[]> => {
+
+  return customFetch<MovementLocationCount[]>(getGetMovementsByLocationUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetMovementsByLocationQueryKey = () => {
+    return [
+    `/api/reports/movements-by-location`
+    ] as const;
+    }
+
+
+export const getGetMovementsByLocationQueryOptions = <TData = Awaited<ReturnType<typeof getMovementsByLocation>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getMovementsByLocation>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetMovementsByLocationQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getMovementsByLocation>>> = ({ signal }) => getMovementsByLocation({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getMovementsByLocation>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetMovementsByLocationQueryResult = NonNullable<Awaited<ReturnType<typeof getMovementsByLocation>>>
+export type GetMovementsByLocationQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Count of movements grouped by location and type (admin only)
+ */
+
+export function useGetMovementsByLocation<TData = Awaited<ReturnType<typeof getMovementsByLocation>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getMovementsByLocation>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetMovementsByLocationQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getGetRemessasTimelineUrl = () => {
+
+
+
+
+  return `/api/reports/remessas-timeline`
+}
+
+/**
+ * @summary Remessas grouped by day for the last 30 days (admin only)
+ */
+export const getRemessasTimeline = async ( options?: RequestInit): Promise<TimelineItem[]> => {
+
+  return customFetch<TimelineItem[]>(getGetRemessasTimelineUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetRemessasTimelineQueryKey = () => {
+    return [
+    `/api/reports/remessas-timeline`
+    ] as const;
+    }
+
+
+export const getGetRemessasTimelineQueryOptions = <TData = Awaited<ReturnType<typeof getRemessasTimeline>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getRemessasTimeline>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetRemessasTimelineQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getRemessasTimeline>>> = ({ signal }) => getRemessasTimeline({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getRemessasTimeline>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetRemessasTimelineQueryResult = NonNullable<Awaited<ReturnType<typeof getRemessasTimeline>>>
+export type GetRemessasTimelineQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Remessas grouped by day for the last 30 days (admin only)
+ */
+
+export function useGetRemessasTimeline<TData = Awaited<ReturnType<typeof getRemessasTimeline>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getRemessasTimeline>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetRemessasTimelineQueryOptions(options)
 
   const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
 

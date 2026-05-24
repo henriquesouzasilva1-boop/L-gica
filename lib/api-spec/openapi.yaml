@@ -8,17 +8,12 @@ servers:
     description: Base API path
 tags:
   - name: health
-    description: Health operations
   - name: auth
-    description: Authentication
   - name: users
-    description: User management
   - name: remessas
-    description: Shipment management
   - name: movimentos
-    description: Shipment movement tracking
   - name: dashboard
-    description: Dashboard summaries
+  - name: reports
 
 paths:
   /healthz:
@@ -185,7 +180,7 @@ paths:
     post:
       operationId: createRemessa
       tags: [remessas]
-      summary: Create a new remessa (shipment entry)
+      summary: Create a new remessa
       requestBody:
         required: true
         content:
@@ -223,7 +218,7 @@ paths:
     patch:
       operationId: updateRemessa
       tags: [remessas]
-      summary: Update remessa status or description
+      summary: Update remessa
       parameters:
         - name: id
           in: path
@@ -330,6 +325,51 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/StatusCount"
+
+  /reports/movements-by-type:
+    get:
+      operationId: getMovementsByType
+      tags: [reports]
+      summary: Count of movements grouped by type (admin only)
+      responses:
+        "200":
+          description: Movements by type
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MovementTypeCount"
+
+  /reports/movements-by-location:
+    get:
+      operationId: getMovementsByLocation
+      tags: [reports]
+      summary: Count of movements grouped by location and type (admin only)
+      responses:
+        "200":
+          description: Movements by location
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MovementLocationCount"
+
+  /reports/remessas-timeline:
+    get:
+      operationId: getRemessasTimeline
+      tags: [reports]
+      summary: Remessas grouped by day for the last 30 days (admin only)
+      responses:
+        "200":
+          description: Timeline data
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TimelineItem"
 
 components:
   schemas:
@@ -554,4 +594,37 @@ components:
         status:
           type: string
         count:
+          type: integer
+
+    MovementTypeCount:
+      type: object
+      required: [type, count]
+      properties:
+        type:
+          type: string
+        count:
+          type: integer
+
+    MovementLocationCount:
+      type: object
+      required: [location, type, count]
+      properties:
+        location:
+          type: string
+        type:
+          type: string
+        count:
+          type: integer
+
+    TimelineItem:
+      type: object
+      required: [date, entradas, transferencias, recebimentos]
+      properties:
+        date:
+          type: string
+        entradas:
+          type: integer
+        transferencias:
+          type: integer
+        recebimentos:
           type: integer

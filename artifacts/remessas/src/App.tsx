@@ -15,10 +15,11 @@ import RemessasDetalhe from "@/pages/remessas-detalhe";
 import Usuarios from "@/pages/usuarios";
 import UsuariosNovo from "@/pages/usuarios-novo";
 import UsuariosDetalhe from "@/pages/usuarios-detalhe";
+import Relatorios from "@/pages/relatorios";
 
 const queryClient = new QueryClient();
 
-function ProtectedRoute({ component: Component, adminOnly = false }: { component: any, adminOnly?: boolean }) {
+function ProtectedRoute({ component: Component, adminOnly = false }: { component: React.ComponentType; adminOnly?: boolean }) {
   const { user, isLoading, isAuthenticated } = useAuth();
 
   if (isLoading) return null;
@@ -60,6 +61,9 @@ function Router() {
       </Route>
       <Route path="/remessas/:id">
         {() => <ProtectedRoute component={RemessasDetalhe} />}
+      </Route>
+      <Route path="/relatorios">
+        {() => <ProtectedRoute component={Relatorios} adminOnly />}
       </Route>
       <Route path="/usuarios">
         {() => <ProtectedRoute component={Usuarios} adminOnly />}

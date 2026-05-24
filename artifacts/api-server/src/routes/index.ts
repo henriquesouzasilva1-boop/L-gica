@@ -4,6 +4,7 @@ import authRouter from "./auth";
 import usersRouter from "./users";
 import remessasRouter from "./remessas";
 import dashboardRouter from "./dashboard";
+import reportsRouter from "./reports";
 
 const router: IRouter = Router();
 
@@ -12,5 +13,6 @@ router.use(authRouter);
 router.use(usersRouter);
 router.use(remessasRouter);
 router.use(dashboardRouter);
+router.use(reportsRouter);
 
 export default router;

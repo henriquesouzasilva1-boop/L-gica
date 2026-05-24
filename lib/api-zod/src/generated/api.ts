@@ -149,7 +149,7 @@ export const ListRemessasResponse = zod.array(ListRemessasResponseItem)
 
 
 /**
- * @summary Create a new remessa (shipment entry)
+ * @summary Create a new remessa
  */
 export const CreateRemessaBody = zod.object({
   "code": zod.string(),
@@ -189,7 +189,7 @@ export const GetRemessaResponse = zod.object({
 
 
 /**
- * @summary Update remessa status or description
+ * @summary Update remessa
  */
 export const UpdateRemessaParams = zod.object({
   "id": zod.coerce.number()
@@ -281,5 +281,38 @@ export const GetStatusBreakdownResponseItem = zod.object({
   "count": zod.number()
 })
 export const GetStatusBreakdownResponse = zod.array(GetStatusBreakdownResponseItem)
+
+
+/**
+ * @summary Count of movements grouped by type (admin only)
+ */
+export const GetMovementsByTypeResponseItem = zod.object({
+  "type": zod.string(),
+  "count": zod.number()
+})
+export const GetMovementsByTypeResponse = zod.array(GetMovementsByTypeResponseItem)
+
+
+/**
+ * @summary Count of movements grouped by location and type (admin only)
+ */
+export const GetMovementsByLocationResponseItem = zod.object({
+  "location": zod.string(),
+  "type": zod.string(),
+  "count": zod.number()
+})
+export const GetMovementsByLocationResponse = zod.array(GetMovementsByLocationResponseItem)
+
+
+/**
+ * @summary Remessas grouped by day for the last 30 days (admin only)
+ */
+export const GetRemessasTimelineResponseItem = zod.object({
+  "date": zod.string(),
+  "entradas": zod.number(),
+  "transferencias": zod.number(),
+  "recebimentos": zod.number()
+})
+export const GetRemessasTimelineResponse = zod.array(GetRemessasTimelineResponseItem)
 
 
