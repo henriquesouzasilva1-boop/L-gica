@@ -1,10 +1,11 @@
-# [Project name]
+# Gestão de Remessas
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Sistema de gestão de remessas com controle de acesso por perfil para administradores e operadores.
 
 ## Run & Operate
 
 - `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- `pnpm --filter @workspace/remessas run dev` — run the frontend (port 22562)
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
@@ -19,26 +20,42 @@ _Replace the heading above with the project's name, and this line with one sente
 - Validation: Zod (`zod/v4`), `drizzle-zod`
 - API codegen: Orval (from OpenAPI spec)
 - Build: esbuild (CJS bundle)
+- Auth: Session cookie (bcryptjs + in-memory sessions)
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `lib/api-spec/openapi.yaml` — OpenAPI spec (source of truth for all API contracts)
+- `lib/db/src/schema/` — Drizzle table definitions (users, remessas, movimentos)
+- `artifacts/api-server/src/routes/` — API route handlers (auth, users, remessas, dashboard)
+- `artifacts/api-server/src/lib/session.ts` — Session cookie auth middleware
+- `artifacts/remessas/src/` — React frontend
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Session-based auth with httpOnly cookie (no JWT). In-memory session store sufficient for single-instance deployment.
+- Movimento (movement) records are auto-created when a remessa is created (type: "entrada") and when movimentos are posted via the API.
+- Remessa status is auto-updated when a movimento is registered: entrada→em_estoque, transferencia→em_transferencia, recebimento→recebido.
+- Admin role required for user management (CRUD users). Operator role required for shipment management.
+- Dashboard endpoints use aggregation queries with count() for summary stats.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- **Login**: Email/password with role-based access (admin or operator)
+- **Dashboard**: Stats overview (total remessas, users, today's entries, in-transfer count), recent activity feed, status breakdown
+- **Remessas**: List, create, and track shipments with full movement history timeline
+- **Movimentos**: Register entrada/transferencia/recebimento movements per shipment with location and notes
+- **Usuarios**: Admin-only user management — create, edit, deactivate users with role assignment
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Interface in Brazilian Portuguese
+- Admin user: admin@remessas.com / admin123
+- Operator user: operador@remessas.com / operador123
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Always re-run codegen after changing openapi.yaml: `pnpm --filter @workspace/api-spec run codegen`
+- Session store is in-memory — sessions are lost when the API server restarts. For production, replace with a DB-backed session store.
 
 ## Pointers
 
