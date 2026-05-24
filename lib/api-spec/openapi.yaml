@@ -5,7 +5,6 @@ info:
   description: API specification for Gestão de Remessas
 servers:
   - url: /api
-    description: Base API path
 tags:
   - name: health
   - name: auth
@@ -14,13 +13,13 @@ tags:
   - name: movimentos
   - name: dashboard
   - name: reports
+  - name: manifestos
 
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
-      summary: Health check
       responses:
         "200":
           description: Healthy
@@ -33,7 +32,6 @@ paths:
     post:
       operationId: login
       tags: [auth]
-      summary: Login with phone and password
       requestBody:
         required: true
         content:
@@ -42,46 +40,43 @@ paths:
               $ref: "#/components/schemas/LoginInput"
       responses:
         "200":
-          description: Login successful
+          description: OK
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/AuthResponse"
         "401":
-          description: Invalid credentials
+          description: Unauthorized
 
   /auth/logout:
     post:
       operationId: logout
       tags: [auth]
-      summary: Logout
       responses:
         "200":
-          description: Logged out
+          description: OK
 
   /auth/me:
     get:
       operationId: getMe
       tags: [auth]
-      summary: Get current authenticated user
       responses:
         "200":
-          description: Current user
+          description: OK
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/User"
         "401":
-          description: Not authenticated
+          description: Unauthorized
 
   /users:
     get:
       operationId: listUsers
       tags: [users]
-      summary: List all users (admin only)
       responses:
         "200":
-          description: List of users
+          description: OK
           content:
             application/json:
               schema:
@@ -91,7 +86,6 @@ paths:
     post:
       operationId: createUser
       tags: [users]
-      summary: Create a new user (admin only)
       requestBody:
         required: true
         content:
@@ -100,7 +94,7 @@ paths:
               $ref: "#/components/schemas/UserInput"
       responses:
         "201":
-          description: User created
+          description: Created
           content:
             application/json:
               schema:
@@ -110,7 +104,6 @@ paths:
     get:
       operationId: getUser
       tags: [users]
-      summary: Get user by ID
       parameters:
         - name: id
           in: path
@@ -119,17 +112,16 @@ paths:
             type: integer
       responses:
         "200":
-          description: User found
+          description: OK
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/User"
         "404":
-          description: User not found
+          description: Not found
     patch:
       operationId: updateUser
       tags: [users]
-      summary: Update user (admin only)
       parameters:
         - name: id
           in: path
@@ -144,7 +136,7 @@ paths:
               $ref: "#/components/schemas/UserUpdate"
       responses:
         "200":
-          description: User updated
+          description: OK
           content:
             application/json:
               schema:
@@ -152,7 +144,6 @@ paths:
     delete:
       operationId: deleteUser
       tags: [users]
-      summary: Deactivate user (admin only)
       parameters:
         - name: id
           in: path
@@ -161,16 +152,15 @@ paths:
             type: integer
       responses:
         "200":
-          description: User deactivated
+          description: OK
 
   /remessas:
     get:
       operationId: listRemessas
       tags: [remessas]
-      summary: List all remessas
       responses:
         "200":
-          description: List of remessas
+          description: OK
           content:
             application/json:
               schema:
@@ -180,7 +170,6 @@ paths:
     post:
       operationId: createRemessa
       tags: [remessas]
-      summary: Create a new remessa
       requestBody:
         required: true
         content:
@@ -189,7 +178,7 @@ paths:
               $ref: "#/components/schemas/RemessaInput"
       responses:
         "201":
-          description: Remessa created
+          description: Created
           content:
             application/json:
               schema:
@@ -199,7 +188,6 @@ paths:
     get:
       operationId: getRemessa
       tags: [remessas]
-      summary: Get remessa by ID with full history
       parameters:
         - name: id
           in: path
@@ -208,7 +196,7 @@ paths:
             type: integer
       responses:
         "200":
-          description: Remessa detail
+          description: OK
           content:
             application/json:
               schema:
@@ -218,7 +206,6 @@ paths:
     patch:
       operationId: updateRemessa
       tags: [remessas]
-      summary: Update remessa
       parameters:
         - name: id
           in: path
@@ -233,7 +220,7 @@ paths:
               $ref: "#/components/schemas/RemessaUpdate"
       responses:
         "200":
-          description: Remessa updated
+          description: OK
           content:
             application/json:
               schema:
@@ -243,7 +230,6 @@ paths:
     get:
       operationId: listMovimentos
       tags: [movimentos]
-      summary: List all movements for a remessa
       parameters:
         - name: id
           in: path
@@ -252,7 +238,7 @@ paths:
             type: integer
       responses:
         "200":
-          description: List of movements
+          description: OK
           content:
             application/json:
               schema:
@@ -262,7 +248,6 @@ paths:
     post:
       operationId: createMovimento
       tags: [movimentos]
-      summary: Register a movement for a remessa
       parameters:
         - name: id
           in: path
@@ -277,7 +262,7 @@ paths:
               $ref: "#/components/schemas/MovimentoInput"
       responses:
         "201":
-          description: Movement registered
+          description: Created
           content:
             application/json:
               schema:
@@ -287,10 +272,9 @@ paths:
     get:
       operationId: getDashboardSummary
       tags: [dashboard]
-      summary: Get dashboard summary stats
       responses:
         "200":
-          description: Summary stats
+          description: OK
           content:
             application/json:
               schema:
@@ -300,10 +284,9 @@ paths:
     get:
       operationId: getRecentActivity
       tags: [dashboard]
-      summary: Get recent movement activity
       responses:
         "200":
-          description: Recent activity
+          description: OK
           content:
             application/json:
               schema:
@@ -315,10 +298,9 @@ paths:
     get:
       operationId: getStatusBreakdown
       tags: [dashboard]
-      summary: Get remessa counts grouped by status
       responses:
         "200":
-          description: Status breakdown
+          description: OK
           content:
             application/json:
               schema:
@@ -330,10 +312,9 @@ paths:
     get:
       operationId: getMovementsByType
       tags: [reports]
-      summary: Count of movements grouped by type (admin only)
       responses:
         "200":
-          description: Movements by type
+          description: OK
           content:
             application/json:
               schema:
@@ -345,10 +326,9 @@ paths:
     get:
       operationId: getMovementsByLocation
       tags: [reports]
-      summary: Count of movements grouped by location and type (admin only)
       responses:
         "200":
-          description: Movements by location
+          description: OK
           content:
             application/json:
               schema:
@@ -360,16 +340,87 @@ paths:
     get:
       operationId: getRemessasTimeline
       tags: [reports]
-      summary: Remessas grouped by day for the last 30 days (admin only)
       responses:
         "200":
-          description: Timeline data
+          description: OK
           content:
             application/json:
               schema:
                 type: array
                 items:
                   $ref: "#/components/schemas/TimelineItem"
+
+  /manifestos:
+    get:
+      operationId: listManifestos
+      tags: [manifestos]
+      summary: List all manifestos
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Manifesto"
+    post:
+      operationId: createManifesto
+      tags: [manifestos]
+      summary: Create a new manifesto with selected remessas
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ManifestoInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ManifestoDetail"
+
+  /manifestos/{id}:
+    get:
+      operationId: getManifesto
+      tags: [manifestos]
+      summary: Get manifesto detail with remessas
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ManifestoDetail"
+        "404":
+          description: Not found
+
+  /manifestos/{id}/concluir:
+    post:
+      operationId: concluirManifesto
+      tags: [manifestos]
+      summary: Mark manifesto as concluded and update all remessas
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ManifestoDetail"
 
 components:
   schemas:
@@ -628,3 +679,99 @@ components:
           type: integer
         recebimentos:
           type: integer
+
+    Manifesto:
+      type: object
+      required: [id, number, type, origin, destination, status, createdBy, createdAt, totalRemessas]
+      properties:
+        id:
+          type: integer
+        number:
+          type: string
+        type:
+          type: string
+          enum: [transferencia, recebimento]
+        origin:
+          type: string
+        destination:
+          type: string
+        vehicle:
+          type: ["string", "null"]
+        driver:
+          type: ["string", "null"]
+        notes:
+          type: ["string", "null"]
+        status:
+          type: string
+          enum: [aberto, concluido]
+        createdBy:
+          type: integer
+        createdByName:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+        updatedAt:
+          type: ["string", "null"]
+        totalRemessas:
+          type: integer
+
+    ManifestoDetail:
+      type: object
+      required: [id, number, type, origin, destination, status, createdBy, createdAt, totalRemessas, remessas]
+      properties:
+        id:
+          type: integer
+        number:
+          type: string
+        type:
+          type: string
+          enum: [transferencia, recebimento]
+        origin:
+          type: string
+        destination:
+          type: string
+        vehicle:
+          type: ["string", "null"]
+        driver:
+          type: ["string", "null"]
+        notes:
+          type: ["string", "null"]
+        status:
+          type: string
+          enum: [aberto, concluido]
+        createdBy:
+          type: integer
+        createdByName:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+        updatedAt:
+          type: ["string", "null"]
+        totalRemessas:
+          type: integer
+        remessas:
+          type: array
+          items:
+            $ref: "#/components/schemas/Remessa"
+
+    ManifestoInput:
+      type: object
+      required: [type, origin, destination, remessaIds]
+      properties:
+        type:
+          type: string
+          enum: [transferencia, recebimento]
+        origin:
+          type: string
+        destination:
+          type: string
+        vehicle:
+          type: string
+        driver:
+          type: string
+        notes:
+          type: string
+        remessaIds:
+          type: array
+          items:
+            type: integer

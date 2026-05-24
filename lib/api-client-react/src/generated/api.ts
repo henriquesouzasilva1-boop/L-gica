@@ -24,6 +24,9 @@ import type {
   DashboardSummary,
   HealthStatus,
   LoginInput,
+  Manifesto,
+  ManifestoDetail,
+  ManifestoInput,
   MovementLocationCount,
   MovementTypeCount,
   Movimento,
@@ -60,9 +63,6 @@ export const getHealthCheckUrl = () => {
   return `/api/healthz`
 }
 
-/**
- * @summary Health check
- */
 export const healthCheck = async ( options?: RequestInit): Promise<HealthStatus> => {
 
   return customFetch<HealthStatus>(getHealthCheckUrl(),
@@ -107,9 +107,6 @@ export type HealthCheckQueryResult = NonNullable<Awaited<ReturnType<typeof healt
 export type HealthCheckQueryError = ErrorType<unknown>
 
 
-/**
- * @summary Health check
- */
 
 export function useHealthCheck<TData = Awaited<ReturnType<typeof healthCheck>>, TError = ErrorType<unknown>>(
   options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof healthCheck>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
@@ -137,9 +134,6 @@ export const getLoginUrl = () => {
   return `/api/auth/login`
 }
 
-/**
- * @summary Login with phone and password
- */
 export const login = async (loginInput: LoginInput, options?: RequestInit): Promise<AuthResponse> => {
 
   return customFetch<AuthResponse>(getLoginUrl(),
@@ -186,10 +180,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type LoginMutationBody = BodyType<LoginInput>
     export type LoginMutationError = ErrorType<void>
 
-    /**
- * @summary Login with phone and password
- */
-export const useLogin = <TError = ErrorType<void>,
+    export const useLogin = <TError = ErrorType<void>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof login>>, TError,{data: BodyType<LoginInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
  ): UseMutationResult<
         Awaited<ReturnType<typeof login>>,
@@ -208,9 +199,6 @@ export const getLogoutUrl = () => {
   return `/api/auth/logout`
 }
 
-/**
- * @summary Logout
- */
 export const logout = async ( options?: RequestInit): Promise<void> => {
 
   return customFetch<void>(getLogoutUrl(),
@@ -256,10 +244,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type LogoutMutationError = ErrorType<unknown>
 
-    /**
- * @summary Logout
- */
-export const useLogout = <TError = ErrorType<unknown>,
+    export const useLogout = <TError = ErrorType<unknown>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof logout>>, TError,void, TContext>, request?: SecondParameter<typeof customFetch>}
  ): UseMutationResult<
         Awaited<ReturnType<typeof logout>>,
@@ -278,9 +263,6 @@ export const getGetMeUrl = () => {
   return `/api/auth/me`
 }
 
-/**
- * @summary Get current authenticated user
- */
 export const getMe = async ( options?: RequestInit): Promise<User> => {
 
   return customFetch<User>(getGetMeUrl(),
@@ -325,9 +307,6 @@ export type GetMeQueryResult = NonNullable<Awaited<ReturnType<typeof getMe>>>
 export type GetMeQueryError = ErrorType<void>
 
 
-/**
- * @summary Get current authenticated user
- */
 
 export function useGetMe<TData = Awaited<ReturnType<typeof getMe>>, TError = ErrorType<void>>(
   options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getMe>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
@@ -355,9 +334,6 @@ export const getListUsersUrl = () => {
   return `/api/users`
 }
 
-/**
- * @summary List all users (admin only)
- */
 export const listUsers = async ( options?: RequestInit): Promise<User[]> => {
 
   return customFetch<User[]>(getListUsersUrl(),
@@ -402,9 +378,6 @@ export type ListUsersQueryResult = NonNullable<Awaited<ReturnType<typeof listUse
 export type ListUsersQueryError = ErrorType<unknown>
 
 
-/**
- * @summary List all users (admin only)
- */
 
 export function useListUsers<TData = Awaited<ReturnType<typeof listUsers>>, TError = ErrorType<unknown>>(
   options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listUsers>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
@@ -432,9 +405,6 @@ export const getCreateUserUrl = () => {
   return `/api/users`
 }
 
-/**
- * @summary Create a new user (admin only)
- */
 export const createUser = async (userInput: UserInput, options?: RequestInit): Promise<User> => {
 
   return customFetch<User>(getCreateUserUrl(),
@@ -481,10 +451,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type CreateUserMutationBody = BodyType<UserInput>
     export type CreateUserMutationError = ErrorType<unknown>
 
-    /**
- * @summary Create a new user (admin only)
- */
-export const useCreateUser = <TError = ErrorType<unknown>,
+    export const useCreateUser = <TError = ErrorType<unknown>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createUser>>, TError,{data: BodyType<UserInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
  ): UseMutationResult<
         Awaited<ReturnType<typeof createUser>>,
@@ -503,9 +470,6 @@ export const getGetUserUrl = (id: number,) => {
   return `/api/users/${id}`
 }
 
-/**
- * @summary Get user by ID
- */
 export const getUser = async (id: number, options?: RequestInit): Promise<User> => {
 
   return customFetch<User>(getGetUserUrl(id),
@@ -550,9 +514,6 @@ export type GetUserQueryResult = NonNullable<Awaited<ReturnType<typeof getUser>>
 export type GetUserQueryError = ErrorType<void>
 
 
-/**
- * @summary Get user by ID
- */
 
 export function useGetUser<TData = Awaited<ReturnType<typeof getUser>>, TError = ErrorType<void>>(
  id: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getUser>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
@@ -580,9 +541,6 @@ export const getUpdateUserUrl = (id: number,) => {
   return `/api/users/${id}`
 }
 
-/**
- * @summary Update user (admin only)
- */
 export const updateUser = async (id: number,
     userUpdate: UserUpdate, options?: RequestInit): Promise<User> => {
 
@@ -630,10 +588,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type UpdateUserMutationBody = BodyType<UserUpdate>
     export type UpdateUserMutationError = ErrorType<unknown>
 
-    /**
- * @summary Update user (admin only)
- */
-export const useUpdateUser = <TError = ErrorType<unknown>,
+    export const useUpdateUser = <TError = ErrorType<unknown>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateUser>>, TError,{id: number;data: BodyType<UserUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
  ): UseMutationResult<
         Awaited<ReturnType<typeof updateUser>>,
@@ -652,9 +607,6 @@ export const getDeleteUserUrl = (id: number,) => {
   return `/api/users/${id}`
 }
 
-/**
- * @summary Deactivate user (admin only)
- */
 export const deleteUser = async (id: number, options?: RequestInit): Promise<void> => {
 
   return customFetch<void>(getDeleteUserUrl(id),
@@ -700,10 +652,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type DeleteUserMutationError = ErrorType<unknown>
 
-    /**
- * @summary Deactivate user (admin only)
- */
-export const useDeleteUser = <TError = ErrorType<unknown>,
+    export const useDeleteUser = <TError = ErrorType<unknown>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteUser>>, TError,{id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
  ): UseMutationResult<
         Awaited<ReturnType<typeof deleteUser>>,
@@ -722,9 +671,6 @@ export const getListRemessasUrl = () => {
   return `/api/remessas`
 }
 
-/**
- * @summary List all remessas
- */
 export const listRemessas = async ( options?: RequestInit): Promise<Remessa[]> => {
 
   return customFetch<Remessa[]>(getListRemessasUrl(),
@@ -769,9 +715,6 @@ export type ListRemessasQueryResult = NonNullable<Awaited<ReturnType<typeof list
 export type ListRemessasQueryError = ErrorType<unknown>
 
 
-/**
- * @summary List all remessas
- */
 
 export function useListRemessas<TData = Awaited<ReturnType<typeof listRemessas>>, TError = ErrorType<unknown>>(
   options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listRemessas>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
@@ -799,9 +742,6 @@ export const getCreateRemessaUrl = () => {
   return `/api/remessas`
 }
 
-/**
- * @summary Create a new remessa
- */
 export const createRemessa = async (remessaInput: RemessaInput, options?: RequestInit): Promise<Remessa> => {
 
   return customFetch<Remessa>(getCreateRemessaUrl(),
@@ -848,10 +788,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type CreateRemessaMutationBody = BodyType<RemessaInput>
     export type CreateRemessaMutationError = ErrorType<unknown>
 
-    /**
- * @summary Create a new remessa
- */
-export const useCreateRemessa = <TError = ErrorType<unknown>,
+    export const useCreateRemessa = <TError = ErrorType<unknown>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createRemessa>>, TError,{data: BodyType<RemessaInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
  ): UseMutationResult<
         Awaited<ReturnType<typeof createRemessa>>,
@@ -870,9 +807,6 @@ export const getGetRemessaUrl = (id: number,) => {
   return `/api/remessas/${id}`
 }
 
-/**
- * @summary Get remessa by ID with full history
- */
 export const getRemessa = async (id: number, options?: RequestInit): Promise<RemessaDetail> => {
 
   return customFetch<RemessaDetail>(getGetRemessaUrl(id),
@@ -917,9 +851,6 @@ export type GetRemessaQueryResult = NonNullable<Awaited<ReturnType<typeof getRem
 export type GetRemessaQueryError = ErrorType<void>
 
 
-/**
- * @summary Get remessa by ID with full history
- */
 
 export function useGetRemessa<TData = Awaited<ReturnType<typeof getRemessa>>, TError = ErrorType<void>>(
  id: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getRemessa>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
@@ -947,9 +878,6 @@ export const getUpdateRemessaUrl = (id: number,) => {
   return `/api/remessas/${id}`
 }
 
-/**
- * @summary Update remessa
- */
 export const updateRemessa = async (id: number,
     remessaUpdate: RemessaUpdate, options?: RequestInit): Promise<Remessa> => {
 
@@ -997,10 +925,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type UpdateRemessaMutationBody = BodyType<RemessaUpdate>
     export type UpdateRemessaMutationError = ErrorType<unknown>
 
-    /**
- * @summary Update remessa
- */
-export const useUpdateRemessa = <TError = ErrorType<unknown>,
+    export const useUpdateRemessa = <TError = ErrorType<unknown>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateRemessa>>, TError,{id: number;data: BodyType<RemessaUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
  ): UseMutationResult<
         Awaited<ReturnType<typeof updateRemessa>>,
@@ -1019,9 +944,6 @@ export const getListMovimentosUrl = (id: number,) => {
   return `/api/remessas/${id}/movimentos`
 }
 
-/**
- * @summary List all movements for a remessa
- */
 export const listMovimentos = async (id: number, options?: RequestInit): Promise<Movimento[]> => {
 
   return customFetch<Movimento[]>(getListMovimentosUrl(id),
@@ -1066,9 +988,6 @@ export type ListMovimentosQueryResult = NonNullable<Awaited<ReturnType<typeof li
 export type ListMovimentosQueryError = ErrorType<unknown>
 
 
-/**
- * @summary List all movements for a remessa
- */
 
 export function useListMovimentos<TData = Awaited<ReturnType<typeof listMovimentos>>, TError = ErrorType<unknown>>(
  id: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listMovimentos>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
@@ -1096,9 +1015,6 @@ export const getCreateMovimentoUrl = (id: number,) => {
   return `/api/remessas/${id}/movimentos`
 }
 
-/**
- * @summary Register a movement for a remessa
- */
 export const createMovimento = async (id: number,
     movimentoInput: MovimentoInput, options?: RequestInit): Promise<Movimento> => {
 
@@ -1146,10 +1062,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type CreateMovimentoMutationBody = BodyType<MovimentoInput>
     export type CreateMovimentoMutationError = ErrorType<unknown>
 
-    /**
- * @summary Register a movement for a remessa
- */
-export const useCreateMovimento = <TError = ErrorType<unknown>,
+    export const useCreateMovimento = <TError = ErrorType<unknown>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createMovimento>>, TError,{id: number;data: BodyType<MovimentoInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
  ): UseMutationResult<
         Awaited<ReturnType<typeof createMovimento>>,
@@ -1168,9 +1081,6 @@ export const getGetDashboardSummaryUrl = () => {
   return `/api/dashboard/summary`
 }
 
-/**
- * @summary Get dashboard summary stats
- */
 export const getDashboardSummary = async ( options?: RequestInit): Promise<DashboardSummary> => {
 
   return customFetch<DashboardSummary>(getGetDashboardSummaryUrl(),
@@ -1215,9 +1125,6 @@ export type GetDashboardSummaryQueryResult = NonNullable<Awaited<ReturnType<type
 export type GetDashboardSummaryQueryError = ErrorType<unknown>
 
 
-/**
- * @summary Get dashboard summary stats
- */
 
 export function useGetDashboardSummary<TData = Awaited<ReturnType<typeof getDashboardSummary>>, TError = ErrorType<unknown>>(
   options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getDashboardSummary>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
@@ -1245,9 +1152,6 @@ export const getGetRecentActivityUrl = () => {
   return `/api/dashboard/recent-activity`
 }
 
-/**
- * @summary Get recent movement activity
- */
 export const getRecentActivity = async ( options?: RequestInit): Promise<RecentActivity[]> => {
 
   return customFetch<RecentActivity[]>(getGetRecentActivityUrl(),
@@ -1292,9 +1196,6 @@ export type GetRecentActivityQueryResult = NonNullable<Awaited<ReturnType<typeof
 export type GetRecentActivityQueryError = ErrorType<unknown>
 
 
-/**
- * @summary Get recent movement activity
- */
 
 export function useGetRecentActivity<TData = Awaited<ReturnType<typeof getRecentActivity>>, TError = ErrorType<unknown>>(
   options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getRecentActivity>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
@@ -1322,9 +1223,6 @@ export const getGetStatusBreakdownUrl = () => {
   return `/api/dashboard/status-breakdown`
 }
 
-/**
- * @summary Get remessa counts grouped by status
- */
 export const getStatusBreakdown = async ( options?: RequestInit): Promise<StatusCount[]> => {
 
   return customFetch<StatusCount[]>(getGetStatusBreakdownUrl(),
@@ -1369,9 +1267,6 @@ export type GetStatusBreakdownQueryResult = NonNullable<Awaited<ReturnType<typeo
 export type GetStatusBreakdownQueryError = ErrorType<unknown>
 
 
-/**
- * @summary Get remessa counts grouped by status
- */
 
 export function useGetStatusBreakdown<TData = Awaited<ReturnType<typeof getStatusBreakdown>>, TError = ErrorType<unknown>>(
   options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getStatusBreakdown>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
@@ -1399,9 +1294,6 @@ export const getGetMovementsByTypeUrl = () => {
   return `/api/reports/movements-by-type`
 }
 
-/**
- * @summary Count of movements grouped by type (admin only)
- */
 export const getMovementsByType = async ( options?: RequestInit): Promise<MovementTypeCount[]> => {
 
   return customFetch<MovementTypeCount[]>(getGetMovementsByTypeUrl(),
@@ -1446,9 +1338,6 @@ export type GetMovementsByTypeQueryResult = NonNullable<Awaited<ReturnType<typeo
 export type GetMovementsByTypeQueryError = ErrorType<unknown>
 
 
-/**
- * @summary Count of movements grouped by type (admin only)
- */
 
 export function useGetMovementsByType<TData = Awaited<ReturnType<typeof getMovementsByType>>, TError = ErrorType<unknown>>(
   options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getMovementsByType>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
@@ -1476,9 +1365,6 @@ export const getGetMovementsByLocationUrl = () => {
   return `/api/reports/movements-by-location`
 }
 
-/**
- * @summary Count of movements grouped by location and type (admin only)
- */
 export const getMovementsByLocation = async ( options?: RequestInit): Promise<MovementLocationCount[]> => {
 
   return customFetch<MovementLocationCount[]>(getGetMovementsByLocationUrl(),
@@ -1523,9 +1409,6 @@ export type GetMovementsByLocationQueryResult = NonNullable<Awaited<ReturnType<t
 export type GetMovementsByLocationQueryError = ErrorType<unknown>
 
 
-/**
- * @summary Count of movements grouped by location and type (admin only)
- */
 
 export function useGetMovementsByLocation<TData = Awaited<ReturnType<typeof getMovementsByLocation>>, TError = ErrorType<unknown>>(
   options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getMovementsByLocation>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
@@ -1553,9 +1436,6 @@ export const getGetRemessasTimelineUrl = () => {
   return `/api/reports/remessas-timeline`
 }
 
-/**
- * @summary Remessas grouped by day for the last 30 days (admin only)
- */
 export const getRemessasTimeline = async ( options?: RequestInit): Promise<TimelineItem[]> => {
 
   return customFetch<TimelineItem[]>(getGetRemessasTimelineUrl(),
@@ -1600,9 +1480,6 @@ export type GetRemessasTimelineQueryResult = NonNullable<Awaited<ReturnType<type
 export type GetRemessasTimelineQueryError = ErrorType<unknown>
 
 
-/**
- * @summary Remessas grouped by day for the last 30 days (admin only)
- */
 
 export function useGetRemessasTimeline<TData = Awaited<ReturnType<typeof getRemessasTimeline>>, TError = ErrorType<unknown>>(
   options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getRemessasTimeline>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
@@ -1621,4 +1498,299 @@ export function useGetRemessasTimeline<TData = Awaited<ReturnType<typeof getReme
 
 
 
+
+export const getListManifestosUrl = () => {
+
+
+
+
+  return `/api/manifestos`
+}
+
+/**
+ * @summary List all manifestos
+ */
+export const listManifestos = async ( options?: RequestInit): Promise<Manifesto[]> => {
+
+  return customFetch<Manifesto[]>(getListManifestosUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListManifestosQueryKey = () => {
+    return [
+    `/api/manifestos`
+    ] as const;
+    }
+
+
+export const getListManifestosQueryOptions = <TData = Awaited<ReturnType<typeof listManifestos>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listManifestos>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListManifestosQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listManifestos>>> = ({ signal }) => listManifestos({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listManifestos>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListManifestosQueryResult = NonNullable<Awaited<ReturnType<typeof listManifestos>>>
+export type ListManifestosQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary List all manifestos
+ */
+
+export function useListManifestos<TData = Awaited<ReturnType<typeof listManifestos>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listManifestos>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListManifestosQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getCreateManifestoUrl = () => {
+
+
+
+
+  return `/api/manifestos`
+}
+
+/**
+ * @summary Create a new manifesto with selected remessas
+ */
+export const createManifesto = async (manifestoInput: ManifestoInput, options?: RequestInit): Promise<ManifestoDetail> => {
+
+  return customFetch<ManifestoDetail>(getCreateManifestoUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      manifestoInput,)
+  }
+);}
+
+
+
+
+export const getCreateManifestoMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createManifesto>>, TError,{data: BodyType<ManifestoInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createManifesto>>, TError,{data: BodyType<ManifestoInput>}, TContext> => {
+
+const mutationKey = ['createManifesto'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createManifesto>>, {data: BodyType<ManifestoInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  createManifesto(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateManifestoMutationResult = NonNullable<Awaited<ReturnType<typeof createManifesto>>>
+    export type CreateManifestoMutationBody = BodyType<ManifestoInput>
+    export type CreateManifestoMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Create a new manifesto with selected remessas
+ */
+export const useCreateManifesto = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createManifesto>>, TError,{data: BodyType<ManifestoInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof createManifesto>>,
+        TError,
+        {data: BodyType<ManifestoInput>},
+        TContext
+      > => {
+      return useMutation(getCreateManifestoMutationOptions(options));
+    }
+
+export const getGetManifestoUrl = (id: number,) => {
+
+
+
+
+  return `/api/manifestos/${id}`
+}
+
+/**
+ * @summary Get manifesto detail with remessas
+ */
+export const getManifesto = async (id: number, options?: RequestInit): Promise<ManifestoDetail> => {
+
+  return customFetch<ManifestoDetail>(getGetManifestoUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetManifestoQueryKey = (id: number,) => {
+    return [
+    `/api/manifestos/${id}`
+    ] as const;
+    }
+
+
+export const getGetManifestoQueryOptions = <TData = Awaited<ReturnType<typeof getManifesto>>, TError = ErrorType<void>>(id: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getManifesto>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetManifestoQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getManifesto>>> = ({ signal }) => getManifesto(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getManifesto>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetManifestoQueryResult = NonNullable<Awaited<ReturnType<typeof getManifesto>>>
+export type GetManifestoQueryError = ErrorType<void>
+
+
+/**
+ * @summary Get manifesto detail with remessas
+ */
+
+export function useGetManifesto<TData = Awaited<ReturnType<typeof getManifesto>>, TError = ErrorType<void>>(
+ id: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getManifesto>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetManifestoQueryOptions(id,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getConcluirManifestoUrl = (id: number,) => {
+
+
+
+
+  return `/api/manifestos/${id}/concluir`
+}
+
+/**
+ * @summary Mark manifesto as concluded and update all remessas
+ */
+export const concluirManifesto = async (id: number, options?: RequestInit): Promise<ManifestoDetail> => {
+
+  return customFetch<ManifestoDetail>(getConcluirManifestoUrl(id),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+export const getConcluirManifestoMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof concluirManifesto>>, TError,{id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof concluirManifesto>>, TError,{id: number}, TContext> => {
+
+const mutationKey = ['concluirManifesto'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof concluirManifesto>>, {id: number}> = (props) => {
+          const {id} = props ?? {};
+
+          return  concluirManifesto(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ConcluirManifestoMutationResult = NonNullable<Awaited<ReturnType<typeof concluirManifesto>>>
+
+    export type ConcluirManifestoMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Mark manifesto as concluded and update all remessas
+ */
+export const useConcluirManifesto = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof concluirManifesto>>, TError,{id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof concluirManifesto>>,
+        TError,
+        {id: number},
+        TContext
+      > => {
+      return useMutation(getConcluirManifestoMutationOptions(options));
+    }
 

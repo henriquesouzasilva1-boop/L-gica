@@ -58,7 +58,7 @@ router.get("/reports/remessas-timeline", requireAdmin, async (_req, res): Promis
   `);
 
   res.json(
-    (rows as Array<{ date: string; entradas: number; transferencias: number; recebimentos: number }>).map(
+    (rows as unknown as Array<{ date: string; entradas: number; transferencias: number; recebimentos: number }>).map(
       (r) => ({
         date: r.date,
         entradas: Number(r.entradas),

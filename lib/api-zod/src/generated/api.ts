@@ -8,17 +8,11 @@
 import * as zod from 'zod';
 
 
-/**
- * @summary Health check
- */
 export const HealthCheckResponse = zod.object({
   "status": zod.string()
 })
 
 
-/**
- * @summary Login with phone and password
- */
 export const LoginBody = zod.object({
   "phone": zod.string(),
   "password": zod.string()
@@ -37,9 +31,6 @@ export const LoginResponse = zod.object({
 })
 
 
-/**
- * @summary Get current authenticated user
- */
 export const GetMeResponse = zod.object({
   "id": zod.number(),
   "name": zod.string(),
@@ -51,9 +42,6 @@ export const GetMeResponse = zod.object({
 })
 
 
-/**
- * @summary List all users (admin only)
- */
 export const ListUsersResponseItem = zod.object({
   "id": zod.number(),
   "name": zod.string(),
@@ -66,9 +54,6 @@ export const ListUsersResponseItem = zod.object({
 export const ListUsersResponse = zod.array(ListUsersResponseItem)
 
 
-/**
- * @summary Create a new user (admin only)
- */
 export const CreateUserBody = zod.object({
   "name": zod.string(),
   "email": zod.string(),
@@ -78,9 +63,6 @@ export const CreateUserBody = zod.object({
 })
 
 
-/**
- * @summary Get user by ID
- */
 export const GetUserParams = zod.object({
   "id": zod.coerce.number()
 })
@@ -96,9 +78,6 @@ export const GetUserResponse = zod.object({
 })
 
 
-/**
- * @summary Update user (admin only)
- */
 export const UpdateUserParams = zod.object({
   "id": zod.coerce.number()
 })
@@ -123,17 +102,11 @@ export const UpdateUserResponse = zod.object({
 })
 
 
-/**
- * @summary Deactivate user (admin only)
- */
 export const DeleteUserParams = zod.object({
   "id": zod.coerce.number()
 })
 
 
-/**
- * @summary List all remessas
- */
 export const ListRemessasResponseItem = zod.object({
   "id": zod.number(),
   "code": zod.string(),
@@ -148,9 +121,6 @@ export const ListRemessasResponseItem = zod.object({
 export const ListRemessasResponse = zod.array(ListRemessasResponseItem)
 
 
-/**
- * @summary Create a new remessa
- */
 export const CreateRemessaBody = zod.object({
   "code": zod.string(),
   "description": zod.string(),
@@ -158,9 +128,6 @@ export const CreateRemessaBody = zod.object({
 })
 
 
-/**
- * @summary Get remessa by ID with full history
- */
 export const GetRemessaParams = zod.object({
   "id": zod.coerce.number()
 })
@@ -188,9 +155,6 @@ export const GetRemessaResponse = zod.object({
 })
 
 
-/**
- * @summary Update remessa
- */
 export const UpdateRemessaParams = zod.object({
   "id": zod.coerce.number()
 })
@@ -214,9 +178,6 @@ export const UpdateRemessaResponse = zod.object({
 })
 
 
-/**
- * @summary List all movements for a remessa
- */
 export const ListMovimentosParams = zod.object({
   "id": zod.coerce.number()
 })
@@ -234,9 +195,6 @@ export const ListMovimentosResponseItem = zod.object({
 export const ListMovimentosResponse = zod.array(ListMovimentosResponseItem)
 
 
-/**
- * @summary Register a movement for a remessa
- */
 export const CreateMovimentoParams = zod.object({
   "id": zod.coerce.number()
 })
@@ -248,9 +206,6 @@ export const CreateMovimentoBody = zod.object({
 })
 
 
-/**
- * @summary Get dashboard summary stats
- */
 export const GetDashboardSummaryResponse = zod.object({
   "totalRemessas": zod.number(),
   "totalUsuarios": zod.number(),
@@ -259,9 +214,6 @@ export const GetDashboardSummaryResponse = zod.object({
 })
 
 
-/**
- * @summary Get recent movement activity
- */
 export const GetRecentActivityResponseItem = zod.object({
   "id": zod.number(),
   "remessaCode": zod.string(),
@@ -273,9 +225,6 @@ export const GetRecentActivityResponseItem = zod.object({
 export const GetRecentActivityResponse = zod.array(GetRecentActivityResponseItem)
 
 
-/**
- * @summary Get remessa counts grouped by status
- */
 export const GetStatusBreakdownResponseItem = zod.object({
   "status": zod.string(),
   "count": zod.number()
@@ -283,9 +232,6 @@ export const GetStatusBreakdownResponseItem = zod.object({
 export const GetStatusBreakdownResponse = zod.array(GetStatusBreakdownResponseItem)
 
 
-/**
- * @summary Count of movements grouped by type (admin only)
- */
 export const GetMovementsByTypeResponseItem = zod.object({
   "type": zod.string(),
   "count": zod.number()
@@ -293,9 +239,6 @@ export const GetMovementsByTypeResponseItem = zod.object({
 export const GetMovementsByTypeResponse = zod.array(GetMovementsByTypeResponseItem)
 
 
-/**
- * @summary Count of movements grouped by location and type (admin only)
- */
 export const GetMovementsByLocationResponseItem = zod.object({
   "location": zod.string(),
   "type": zod.string(),
@@ -304,9 +247,6 @@ export const GetMovementsByLocationResponseItem = zod.object({
 export const GetMovementsByLocationResponse = zod.array(GetMovementsByLocationResponseItem)
 
 
-/**
- * @summary Remessas grouped by day for the last 30 days (admin only)
- */
 export const GetRemessasTimelineResponseItem = zod.object({
   "date": zod.string(),
   "entradas": zod.number(),
@@ -314,5 +254,113 @@ export const GetRemessasTimelineResponseItem = zod.object({
   "recebimentos": zod.number()
 })
 export const GetRemessasTimelineResponse = zod.array(GetRemessasTimelineResponseItem)
+
+
+/**
+ * @summary List all manifestos
+ */
+export const ListManifestosResponseItem = zod.object({
+  "id": zod.number(),
+  "number": zod.string(),
+  "type": zod.enum(['transferencia', 'recebimento']),
+  "origin": zod.string(),
+  "destination": zod.string(),
+  "vehicle": zod.string().nullish(),
+  "driver": zod.string().nullish(),
+  "notes": zod.string().nullish(),
+  "status": zod.enum(['aberto', 'concluido']),
+  "createdBy": zod.number(),
+  "createdByName": zod.string().nullish(),
+  "createdAt": zod.string(),
+  "updatedAt": zod.string().nullish(),
+  "totalRemessas": zod.number()
+})
+export const ListManifestosResponse = zod.array(ListManifestosResponseItem)
+
+
+/**
+ * @summary Create a new manifesto with selected remessas
+ */
+export const CreateManifestoBody = zod.object({
+  "type": zod.enum(['transferencia', 'recebimento']),
+  "origin": zod.string(),
+  "destination": zod.string(),
+  "vehicle": zod.string().optional(),
+  "driver": zod.string().optional(),
+  "notes": zod.string().optional(),
+  "remessaIds": zod.array(zod.number())
+})
+
+
+/**
+ * @summary Get manifesto detail with remessas
+ */
+export const GetManifestoParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const GetManifestoResponse = zod.object({
+  "id": zod.number(),
+  "number": zod.string(),
+  "type": zod.enum(['transferencia', 'recebimento']),
+  "origin": zod.string(),
+  "destination": zod.string(),
+  "vehicle": zod.string().nullish(),
+  "driver": zod.string().nullish(),
+  "notes": zod.string().nullish(),
+  "status": zod.enum(['aberto', 'concluido']),
+  "createdBy": zod.number(),
+  "createdByName": zod.string().nullish(),
+  "createdAt": zod.string(),
+  "updatedAt": zod.string().nullish(),
+  "totalRemessas": zod.number(),
+  "remessas": zod.array(zod.object({
+  "id": zod.number(),
+  "code": zod.string(),
+  "description": zod.string(),
+  "status": zod.enum(['em_estoque', 'em_transferencia', 'recebido', 'aguardando']),
+  "currentLocation": zod.string(),
+  "createdBy": zod.number(),
+  "createdByName": zod.string().nullish(),
+  "createdAt": zod.string(),
+  "updatedAt": zod.string().nullish()
+}))
+})
+
+
+/**
+ * @summary Mark manifesto as concluded and update all remessas
+ */
+export const ConcluirManifestoParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const ConcluirManifestoResponse = zod.object({
+  "id": zod.number(),
+  "number": zod.string(),
+  "type": zod.enum(['transferencia', 'recebimento']),
+  "origin": zod.string(),
+  "destination": zod.string(),
+  "vehicle": zod.string().nullish(),
+  "driver": zod.string().nullish(),
+  "notes": zod.string().nullish(),
+  "status": zod.enum(['aberto', 'concluido']),
+  "createdBy": zod.number(),
+  "createdByName": zod.string().nullish(),
+  "createdAt": zod.string(),
+  "updatedAt": zod.string().nullish(),
+  "totalRemessas": zod.number(),
+  "remessas": zod.array(zod.object({
+  "id": zod.number(),
+  "code": zod.string(),
+  "description": zod.string(),
+  "status": zod.enum(['em_estoque', 'em_transferencia', 'recebido', 'aguardando']),
+  "currentLocation": zod.string(),
+  "createdBy": zod.number(),
+  "createdByName": zod.string().nullish(),
+  "createdAt": zod.string(),
+  "updatedAt": zod.string().nullish()
+}))
+})
 
 

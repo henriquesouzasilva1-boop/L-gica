@@ -1,7 +1,7 @@
 import { createContext, useContext, ReactNode, useEffect } from "react";
-import { useGetMe, useLogin, useLogout, LoginInput } from "@workspace/api-client-react";
+import { useGetMe, useLogin, useLogout, LoginInput, getGetMeQueryKey } from "@workspace/api-client-react";
 import { useLocation } from "wouter";
-import { User } from "@workspace/api-client-react/src/generated/api.schemas";
+import type { User } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
 
 interface AuthContextType {
@@ -15,7 +15,7 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const { data: user, isLoading } = useGetMe({ query: { retry: false } });
+  const { data: user, isLoading } = useGetMe({ query: { retry: false, queryKey: getGetMeQueryKey() } });
   const loginMutation = useLogin();
   const logoutMutation = useLogout();
   const [, setLocation] = useLocation();

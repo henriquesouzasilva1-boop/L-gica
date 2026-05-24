@@ -217,3 +217,98 @@ export interface TimelineItem {
   recebimentos: number;
 }
 
+export type ManifestoType = typeof ManifestoType[keyof typeof ManifestoType];
+
+
+export const ManifestoType = {
+  transferencia: 'transferencia',
+  recebimento: 'recebimento',
+} as const;
+
+export type ManifestoStatus = typeof ManifestoStatus[keyof typeof ManifestoStatus];
+
+
+export const ManifestoStatus = {
+  aberto: 'aberto',
+  concluido: 'concluido',
+} as const;
+
+export interface Manifesto {
+  id: number;
+  number: string;
+  type: ManifestoType;
+  origin: string;
+  destination: string;
+  /** @nullable */
+  vehicle?: string | null;
+  /** @nullable */
+  driver?: string | null;
+  /** @nullable */
+  notes?: string | null;
+  status: ManifestoStatus;
+  createdBy: number;
+  /** @nullable */
+  createdByName?: string | null;
+  createdAt: string;
+  /** @nullable */
+  updatedAt?: string | null;
+  totalRemessas: number;
+}
+
+export type ManifestoDetailType = typeof ManifestoDetailType[keyof typeof ManifestoDetailType];
+
+
+export const ManifestoDetailType = {
+  transferencia: 'transferencia',
+  recebimento: 'recebimento',
+} as const;
+
+export type ManifestoDetailStatus = typeof ManifestoDetailStatus[keyof typeof ManifestoDetailStatus];
+
+
+export const ManifestoDetailStatus = {
+  aberto: 'aberto',
+  concluido: 'concluido',
+} as const;
+
+export interface ManifestoDetail {
+  id: number;
+  number: string;
+  type: ManifestoDetailType;
+  origin: string;
+  destination: string;
+  /** @nullable */
+  vehicle?: string | null;
+  /** @nullable */
+  driver?: string | null;
+  /** @nullable */
+  notes?: string | null;
+  status: ManifestoDetailStatus;
+  createdBy: number;
+  /** @nullable */
+  createdByName?: string | null;
+  createdAt: string;
+  /** @nullable */
+  updatedAt?: string | null;
+  totalRemessas: number;
+  remessas: Remessa[];
+}
+
+export type ManifestoInputType = typeof ManifestoInputType[keyof typeof ManifestoInputType];
+
+
+export const ManifestoInputType = {
+  transferencia: 'transferencia',
+  recebimento: 'recebimento',
+} as const;
+
+export interface ManifestoInput {
+  type: ManifestoInputType;
+  origin: string;
+  destination: string;
+  vehicle?: string;
+  driver?: string;
+  notes?: string;
+  remessaIds: number[];
+}
+

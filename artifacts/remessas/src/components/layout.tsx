@@ -1,6 +1,6 @@
 import { useAuth } from "@/hooks/use-auth";
 import { Link, useLocation } from "wouter";
-import { LayoutDashboard, Users, LogOut, Loader2, Star, Package, BarChart2 } from "lucide-react";
+import { LayoutDashboard, Users, LogOut, Loader2, Star, Package, BarChart2, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -22,6 +22,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const navItems: { href: string; label: string; icon: React.ElementType; adminOnly?: boolean }[] = [
     { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
     { href: "/remessas", label: "Remessas", icon: Package },
+    { href: "/manifestos", label: "Manifestos", icon: FileText },
   ];
 
   if (user.role === "admin") {
@@ -42,6 +43,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
           {navItems.map((item) => {
             const active = item.href === "/remessas"
               ? location.startsWith("/remessas")
+              : item.href === "/manifestos"
+              ? location.startsWith("/manifestos")
               : location.startsWith(item.href);
             return (
               <Link
