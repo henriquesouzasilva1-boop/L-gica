@@ -17,10 +17,10 @@ export const HealthCheckResponse = zod.object({
 
 
 /**
- * @summary Login with email and password
+ * @summary Login with phone and password
  */
 export const LoginBody = zod.object({
-  "email": zod.string(),
+  "phone": zod.string(),
   "password": zod.string()
 })
 
@@ -29,6 +29,7 @@ export const LoginResponse = zod.object({
   "id": zod.number(),
   "name": zod.string(),
   "email": zod.string(),
+  "phone": zod.string().nullish(),
   "role": zod.enum(['admin', 'operator']),
   "active": zod.boolean(),
   "createdAt": zod.string()
@@ -43,6 +44,7 @@ export const GetMeResponse = zod.object({
   "id": zod.number(),
   "name": zod.string(),
   "email": zod.string(),
+  "phone": zod.string().nullish(),
   "role": zod.enum(['admin', 'operator']),
   "active": zod.boolean(),
   "createdAt": zod.string()
@@ -56,6 +58,7 @@ export const ListUsersResponseItem = zod.object({
   "id": zod.number(),
   "name": zod.string(),
   "email": zod.string(),
+  "phone": zod.string().nullish(),
   "role": zod.enum(['admin', 'operator']),
   "active": zod.boolean(),
   "createdAt": zod.string()
@@ -69,6 +72,7 @@ export const ListUsersResponse = zod.array(ListUsersResponseItem)
 export const CreateUserBody = zod.object({
   "name": zod.string(),
   "email": zod.string(),
+  "phone": zod.string(),
   "password": zod.string(),
   "role": zod.enum(['admin', 'operator'])
 })
@@ -85,6 +89,7 @@ export const GetUserResponse = zod.object({
   "id": zod.number(),
   "name": zod.string(),
   "email": zod.string(),
+  "phone": zod.string().nullish(),
   "role": zod.enum(['admin', 'operator']),
   "active": zod.boolean(),
   "createdAt": zod.string()
@@ -101,6 +106,7 @@ export const UpdateUserParams = zod.object({
 export const UpdateUserBody = zod.object({
   "name": zod.string().optional(),
   "email": zod.string().optional(),
+  "phone": zod.string().optional(),
   "role": zod.enum(['admin', 'operator']).optional(),
   "active": zod.boolean().optional(),
   "password": zod.string().optional()
@@ -110,6 +116,7 @@ export const UpdateUserResponse = zod.object({
   "id": zod.number(),
   "name": zod.string(),
   "email": zod.string(),
+  "phone": zod.string().nullish(),
   "role": zod.enum(['admin', 'operator']),
   "active": zod.boolean(),
   "createdAt": zod.string()

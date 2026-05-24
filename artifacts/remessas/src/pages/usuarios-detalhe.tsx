@@ -17,6 +17,7 @@ import { useQueryClient } from "@tanstack/react-query";
 const schema = z.object({
   name: z.string().min(1, "Nome obrigatório"),
   email: z.string().email("Email inválido"),
+  phone: z.string().optional(),
   role: z.enum(["admin", "operator"]),
   active: z.boolean(),
 });
@@ -44,6 +45,7 @@ export default function UsuariosDetalhe() {
     defaultValues: {
       name: "",
       email: "",
+      phone: "",
       role: "operator",
       active: true,
     },
@@ -54,6 +56,7 @@ export default function UsuariosDetalhe() {
       form.reset({
         name: user.name,
         email: user.email,
+        phone: user.phone ?? "",
         role: user.role,
         active: user.active,
       });
@@ -170,19 +173,34 @@ export default function UsuariosDetalhe() {
                   </FormItem>
                 )}
               />
-              <FormField
-                control={form.control}
-                name="email"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Email Corporativo</FormLabel>
-                    <FormControl>
-                      <Input {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+              <div className="grid grid-cols-2 gap-4">
+                <FormField
+                  control={form.control}
+                  name="phone"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Número de Telefone</FormLabel>
+                      <FormControl>
+                        <Input placeholder="(11) 99999-9999" type="tel" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="email"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Email</FormLabel>
+                      <FormControl>
+                        <Input {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
               <div className="grid grid-cols-2 gap-4">
                 <FormField
                   control={form.control}

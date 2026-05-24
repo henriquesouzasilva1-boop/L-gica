@@ -21,6 +21,7 @@ function formatUser(user: typeof usersTable.$inferSelect) {
     id: user.id,
     name: user.name,
     email: user.email,
+    phone: user.phone ?? null,
     role: user.role,
     active: user.active,
     createdAt: user.createdAt.toISOString(),

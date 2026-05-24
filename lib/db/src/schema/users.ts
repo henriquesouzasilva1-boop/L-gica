@@ -6,6 +6,7 @@ export const usersTable = pgTable("users", {
   id: serial("id").primaryKey(),
   name: text("name").notNull(),
   email: text("email").notNull().unique(),
+  phone: text("phone").unique(),
   passwordHash: text("password_hash").notNull(),
   role: text("role", { enum: ["admin", "operator"] }).notNull().default("operator"),
   active: boolean("active").notNull().default(true),

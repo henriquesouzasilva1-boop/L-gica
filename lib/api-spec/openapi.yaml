@@ -38,7 +38,7 @@ paths:
     post:
       operationId: login
       tags: [auth]
-      summary: Login with email and password
+      summary: Login with phone and password
       requestBody:
         required: true
         content:
@@ -342,9 +342,9 @@ components:
 
     LoginInput:
       type: object
-      required: [email, password]
+      required: [phone, password]
       properties:
-        email:
+        phone:
           type: string
         password:
           type: string
@@ -366,6 +366,8 @@ components:
           type: string
         email:
           type: string
+        phone:
+          type: ["string", "null"]
         role:
           type: string
           enum: [admin, operator]
@@ -376,11 +378,13 @@ components:
 
     UserInput:
       type: object
-      required: [name, email, password, role]
+      required: [name, email, password, role, phone]
       properties:
         name:
           type: string
         email:
+          type: string
+        phone:
           type: string
         password:
           type: string
@@ -394,6 +398,8 @@ components:
         name:
           type: string
         email:
+          type: string
+        phone:
           type: string
         role:
           type: string

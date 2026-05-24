@@ -14,9 +14,9 @@ router.post("/auth/login", async (req, res): Promise<void> => {
     return;
   }
 
-  const { email, password } = parsed.data;
+  const { phone, password } = parsed.data;
 
-  const [user] = await db.select().from(usersTable).where(eq(usersTable.email, email));
+  const [user] = await db.select().from(usersTable).where(eq(usersTable.phone, phone));
   if (!user || !user.active) {
     res.status(401).json({ error: "Credenciais inválidas" });
     return;
@@ -40,6 +40,7 @@ router.post("/auth/login", async (req, res): Promise<void> => {
       id: user.id,
       name: user.name,
       email: user.email,
+      phone: user.phone ?? null,
       role: user.role,
       active: user.active,
       createdAt: user.createdAt.toISOString(),
@@ -65,6 +66,7 @@ router.get("/auth/me", requireAuth, async (req, res): Promise<void> => {
       id: user.id,
       name: user.name,
       email: user.email,
+      phone: user.phone ?? null,
       role: user.role,
       active: user.active,
       createdAt: user.createdAt.toISOString(),

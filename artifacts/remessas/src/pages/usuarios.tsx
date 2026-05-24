@@ -15,7 +15,7 @@ export default function Usuarios() {
 
   const filtered = users?.filter(u => 
     u.name.toLowerCase().includes(search.toLowerCase()) || 
-    u.email.toLowerCase().includes(search.toLowerCase())
+    (u.phone ?? "").includes(search)
   );
 
   return (
@@ -35,7 +35,7 @@ export default function Usuarios() {
           <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-gray-500" />
           <Input
             type="search"
-            placeholder="Buscar por nome ou email..."
+            placeholder="Buscar por nome ou telefone..."
             className="pl-9"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -48,7 +48,7 @@ export default function Usuarios() {
           <TableHeader>
             <TableRow>
               <TableHead>Nome</TableHead>
-              <TableHead>Email</TableHead>
+              <TableHead>Telefone</TableHead>
               <TableHead>Função</TableHead>
               <TableHead>Status</TableHead>
               <TableHead>Criado Em</TableHead>
@@ -81,7 +81,7 @@ export default function Usuarios() {
                       {user.name}
                     </Link>
                   </TableCell>
-                  <TableCell>{user.email}</TableCell>
+                  <TableCell>{user.phone ?? "—"}</TableCell>
                   <TableCell>
                     <Badge variant={user.role === 'admin' ? 'default' : 'secondary'}>
                       {formatRole(user.role)}

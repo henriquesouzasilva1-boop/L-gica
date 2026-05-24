@@ -11,6 +11,8 @@ export interface User {
   id: number;
   name: string;
   email: string;
+  /** @nullable */
+  phone?: string | null;
   role: UserRole;
   active: boolean;
   createdAt: string;

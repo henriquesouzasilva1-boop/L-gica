@@ -12,7 +12,7 @@ import { Package, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 const loginSchema = z.object({
-  email: z.string().email("Email inválido"),
+  phone: z.string().min(1, "Número obrigatório"),
   password: z.string().min(1, "Senha obrigatória"),
 });
 
@@ -27,7 +27,7 @@ export default function Login() {
   const form = useForm<LoginForm>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
-      email: "",
+      phone: "",
       password: "",
     },
   });
@@ -65,12 +65,12 @@ export default function Login() {
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
               <FormField
                 control={form.control}
-                name="email"
+                name="phone"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Email Corporativo</FormLabel>
+                    <FormLabel>Número de Telefone</FormLabel>
                     <FormControl>
-                      <Input placeholder="usuario@empresa.com.br" {...field} />
+                      <Input placeholder="(11) 99999-9999" type="tel" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -83,7 +83,7 @@ export default function Login() {
                   <FormItem>
                     <FormLabel>Senha</FormLabel>
                     <FormControl>
-                      <Input type="password" {...field} />
+                      <Input type="password" autoComplete="current-password" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

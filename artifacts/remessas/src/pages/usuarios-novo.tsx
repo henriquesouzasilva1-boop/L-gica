@@ -16,6 +16,7 @@ import { useQueryClient } from "@tanstack/react-query";
 const schema = z.object({
   name: z.string().min(1, "Nome obrigatório"),
   email: z.string().email("Email inválido"),
+  phone: z.string().min(1, "Número de telefone obrigatório"),
   password: z.string().min(6, "A senha deve ter no mínimo 6 caracteres"),
   role: z.enum(["admin", "operator"]),
 });
@@ -34,6 +35,7 @@ export default function UsuariosNovo() {
     defaultValues: {
       name: "",
       email: "",
+      phone: "",
       password: "",
       role: "operator",
     },
@@ -91,19 +93,34 @@ export default function UsuariosNovo() {
                   </FormItem>
                 )}
               />
-              <FormField
-                control={form.control}
-                name="email"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Email Corporativo</FormLabel>
-                    <FormControl>
-                      <Input placeholder="joao@empresa.com.br" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+              <div className="grid grid-cols-2 gap-4">
+                <FormField
+                  control={form.control}
+                  name="phone"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Número de Telefone</FormLabel>
+                      <FormControl>
+                        <Input placeholder="(11) 99999-9999" type="tel" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="email"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Email</FormLabel>
+                      <FormControl>
+                        <Input placeholder="joao@empresa.com.br" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
               <FormField
                 control={form.control}
                 name="password"
@@ -111,7 +128,7 @@ export default function UsuariosNovo() {
                   <FormItem>
                     <FormLabel>Senha Provisória</FormLabel>
                     <FormControl>
-                      <Input type="password" {...field} />
+                      <Input type="password" autoComplete="new-password" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

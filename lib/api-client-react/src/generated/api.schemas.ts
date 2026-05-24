@@ -10,7 +10,7 @@ export interface HealthStatus {
 }
 
 export interface LoginInput {
-  email: string;
+  phone: string;
   password: string;
 }
 
@@ -26,6 +26,8 @@ export interface User {
   id: number;
   name: string;
   email: string;
+  /** @nullable */
+  phone?: string | null;
   role: UserRole;
   active: boolean;
   createdAt: string;
@@ -46,6 +48,7 @@ export const UserInputRole = {
 export interface UserInput {
   name: string;
   email: string;
+  phone: string;
   password: string;
   role: UserInputRole;
 }
@@ -61,6 +64,7 @@ export const UserUpdateRole = {
 export interface UserUpdate {
   name?: string;
   email?: string;
+  phone?: string;
   role?: UserUpdateRole;
   active?: boolean;
   password?: string;

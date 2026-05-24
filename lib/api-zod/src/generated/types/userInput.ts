@@ -10,6 +10,7 @@ import type { UserInputRole } from './userInputRole';
 export interface UserInput {
   name: string;
   email: string;
+  phone: string;
   password: string;
   role: UserInputRole;
 }
